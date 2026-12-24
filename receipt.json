@@ -1,0 +1,164 @@
+{
+  "base": "f23171b8caf432b53c2600fe4bfdb40a608ea08e",
+  "candidate": "7fcb1176c5fa96ebfd656d40531e44a01b806139",
+  "contract_sha256": "f483a821b4c203f5debe9a643a4ba41b35b41ab59d589330b7e5b37b32b468fe",
+  "regression_paths": [
+    "tests/physics/arcade/World.test.js"
+  ],
+  "command": [
+    "node_modules/.bin/vitest",
+    "run",
+    "tests/physics/arcade/World.test.js",
+    "-t",
+    "fractional (floor|wall) seam"
+  ],
+  "before": {
+    "exit": 1,
+    "expected_exit": 1,
+    "signal": "expected 400 to be greater than 400",
+    "signal_observed": true,
+    "log": "before.log",
+    "log_sha256": "6c8bb61e83534e93de69610336a42e8f85a48dcb857e6c20b2a982140d5373fe",
+    "passed": true
+  },
+  "after": {
+    "exit": 0,
+    "expected_exit": 0,
+    "signal": "2 passed",
+    "signal_observed": true,
+    "log": "after.log",
+    "log_sha256": "b3b42a34204447c1b0404c54a5dd62599c93ec112451cbdd65ac73fc378d67cd",
+    "passed": true
+  },
+  "readiness": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "live_entrypoint": "World.update with a collider on both axes",
+    "setup": {
+      "baseline": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "added 355 packages",
+        "signal_observed": true,
+        "log": "baseline-setup.log",
+        "log_sha256": "8883022c528aa549e5309b62081fdba276638f050e580cb572dd9bf499b25f6c",
+        "passed": true,
+        "name": "Locked install",
+        "command": [
+          "npm",
+          "ci",
+          "--no-fund",
+          "--no-audit"
+        ]
+      },
+      "candidate": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "added 355 packages",
+        "signal_observed": true,
+        "log": "candidate-setup.log",
+        "log_sha256": "78faadd745f85738562705dfcce98e24ce6631611258cb4cac0c800779fa0ab1",
+        "passed": true,
+        "name": "Locked install",
+        "command": [
+          "npm",
+          "ci",
+          "--no-fund",
+          "--no-audit"
+        ]
+      }
+    },
+    "controls": {
+      "baseline": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "baseline-control-1.log",
+          "log_sha256": "dcf43b8eb0ca1afbd9fcd13e4cd96e6406e61900bfa7219e273874a423903e7a",
+          "passed": true,
+          "name": "Raised platform",
+          "command": [
+            "node_modules/.bin/vitest",
+            "run",
+            "tests/physics/arcade/World.test.js",
+            "-t",
+            "still stops at a raised platform"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "baseline-control-2.log",
+          "log_sha256": "68f16923f3970b51d3a77cf080822880bf6d7bd2f32534f09f63fe037ab49ce7",
+          "passed": true,
+          "name": "Custom separation",
+          "command": [
+            "node_modules/.bin/vitest",
+            "run",
+            "tests/physics/arcade/World.test.js",
+            "-t",
+            "custom separation leaves"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "candidate-control-1.log",
+          "log_sha256": "0d417ad540314a9e9d96f54bb3ab16d0fb3b231c1504e9b23e22cd2a6ac00aa3",
+          "passed": true,
+          "name": "Raised platform",
+          "command": [
+            "node_modules/.bin/vitest",
+            "run",
+            "tests/physics/arcade/World.test.js",
+            "-t",
+            "still stops at a raised platform"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "candidate-control-2.log",
+          "log_sha256": "c9495c0b1aa00be5b643a11a4ac3fb5b5cf90b8b51cd3279c8312354a0cd4a36",
+          "passed": true,
+          "name": "Custom separation",
+          "command": [
+            "node_modules/.bin/vitest",
+            "run",
+            "tests/physics/arcade/World.test.js",
+            "-t",
+            "custom separation leaves"
+          ]
+        }
+      ]
+    },
+    "suite": {
+      "exit": 0,
+      "expected_exit": 0,
+      "signal": "suite-complete",
+      "signal_observed": true,
+      "log": "suite.log",
+      "log_sha256": "a47eadca5ea08de34a5bca0e311b0d996d4641fb7cfc37b08a93b842d82593a9",
+      "passed": true,
+      "name": "Full Vitest suite, lint and Webpack",
+      "command": [
+        "sh",
+        "-ec",
+        "npm test -- --maxWorkers=6 && npm run lint && npm run build && echo suite-complete"
+      ]
+    },
+    "exclusions": {
+      "failure": "The change concerns numerical resolution without an error path. A raised platform verifies blocking."
+    }
+  },
+  "verdict": "verified"
+}

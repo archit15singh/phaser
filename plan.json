@@ -1,0 +1,78 @@
+{
+  "base": "f23171b8caf432b53c2600fe4bfdb40a608ea08e",
+  "candidate": "7fcb1176c5fa96ebfd656d40531e44a01b806139",
+  "allowed_paths": [
+    "src/physics/arcade/World.js",
+    "tests/physics/arcade/World.test.js"
+  ],
+  "regression_paths": [
+    "tests/physics/arcade/World.test.js"
+  ],
+  "command": [
+    "node_modules/.bin/vitest",
+    "run",
+    "tests/physics/arcade/World.test.js",
+    "-t",
+    "fractional (floor|wall) seam"
+  ],
+  "timeout_seconds": 420,
+  "before": {
+    "exit": 1,
+    "contains": "expected 400 to be greater than 400"
+  },
+  "after": {
+    "exit": 0,
+    "contains": "2 passed"
+  },
+  "readiness": {
+    "live_entrypoint": "World.update with a collider on both axes",
+    "setup": {
+      "name": "Locked install",
+      "command": [
+        "npm",
+        "ci",
+        "--no-fund",
+        "--no-audit"
+      ],
+      "contains": "added 355 packages"
+    },
+    "controls": [
+      {
+        "name": "Raised platform",
+        "command": [
+          "node_modules/.bin/vitest",
+          "run",
+          "tests/physics/arcade/World.test.js",
+          "-t",
+          "still stops at a raised platform"
+        ],
+        "contains": "1 passed",
+        "kind": "normal"
+      },
+      {
+        "name": "Custom separation",
+        "command": [
+          "node_modules/.bin/vitest",
+          "run",
+          "tests/physics/arcade/World.test.js",
+          "-t",
+          "custom separation leaves"
+        ],
+        "contains": "1 passed",
+        "kind": "boundary"
+      }
+    ],
+    "exclusions": {
+      "failure": "The change concerns numerical resolution without an error path. A raised platform verifies blocking."
+    },
+    "suite": {
+      "name": "Full Vitest suite, lint and Webpack",
+      "command": [
+        "sh",
+        "-ec",
+        "npm test -- --maxWorkers=6 && npm run lint && npm run build && echo suite-complete"
+      ],
+      "contains": "suite-complete"
+    }
+  }
+}

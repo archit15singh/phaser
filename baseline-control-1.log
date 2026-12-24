@@ -1,0 +1,9 @@
+
+ RUN  v4.1.4 <worktree>/base
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 85 skipped (86)
+   Start at  16:33:55
+   Duration  246ms (transform 13ms, setup 8ms, import 14ms, tests 2ms, environment 176ms)
+

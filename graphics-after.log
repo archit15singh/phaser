@@ -1,0 +1,9 @@
+
+ RUN  v4.1.4 <checkout>
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  16:34:06
+   Duration  398ms (transform 13ms, setup 21ms, import 7ms, tests 24ms, environment 270ms)
+

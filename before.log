@@ -1,0 +1,39 @@
+
+ RUN  v4.1.4 <worktree>/base
+
+ ❯ tests/physics/arcade/World.test.js (86 tests | 2 failed | 84 skipped) 5ms
+       × crosses a fractional floor seam without hitting a wall 4ms
+       × slides past a fractional wall seam with horizontal gravity 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/physics/arcade/World.test.js > Phaser.Physics.Arcade.World > separate > crosses a fractional floor seam without hitting a wall
+AssertionError: expected 400 to be greater than 400
+ ❯ tests/physics/arcade/World.test.js:804:34
+    802|             var player = crossSeam(false, 0);
+    803|
+    804|             expect(player.right).toBeGreaterThan(400);
+       |                                  ^
+    805|             expect(player.velocity.x).toBe(300);
+    806|             expect(player.blocked.right).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/physics/arcade/World.test.js > Phaser.Physics.Arcade.World > separate > slides past a fractional wall seam with horizontal gravity
+AssertionError: expected 400 to be greater than 400
+ ❯ tests/physics/arcade/World.test.js:813:35
+    811|             var player = crossSeam(true, 0);
+    812|
+    813|             expect(player.bottom).toBeGreaterThan(400);
+       |                                   ^
+    814|             expect(player.velocity.y).toBe(300);
+    815|             expect(player.blocked.down).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 84 skipped (86)
+   Start at  16:33:55
+   Duration  251ms (transform 13ms, setup 8ms, import 14ms, tests 5ms, environment 170ms)
+

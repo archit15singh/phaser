@@ -1,0 +1,12 @@
+{ fps: 60, sideways: false, reversed: false, stops: 240, errors: 240 }
+{ fps: 60, sideways: false, reversed: true, stops: 240, errors: 240 }
+{ fps: 60, sideways: true, reversed: false, stops: 240, errors: 240 }
+{ fps: 60, sideways: true, reversed: true, stops: 240, errors: 240 }
+{ fps: 120, sideways: false, reversed: false, stops: 240, errors: 240 }
+{ fps: 120, sideways: false, reversed: true, stops: 240, errors: 240 }
+{ fps: 120, sideways: true, reversed: false, stops: 240, errors: 240 }
+{ fps: 120, sideways: true, reversed: true, stops: 240, errors: 240 }
+{ fps: 144, sideways: false, reversed: false, stops: 240, errors: 240 }
+{ fps: 144, sideways: false, reversed: true, stops: 240, errors: 240 }
+{ fps: 144, sideways: true, reversed: false, stops: 240, errors: 240 }
+{ fps: 144, sideways: true, reversed: true, stops: 240, errors: 240 }

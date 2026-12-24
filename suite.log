@@ -1,0 +1,50 @@
+
+> phaser@4.3.0 test
+> vitest run --maxWorkers=6
+
+
+ RUN  v4.1.4 <worktree>/candidate
+
+Not implemented: HTMLCanvasElement's toDataURL() method: without installing the canvas npm package
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLCanvasElement's toDataURL() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's toDataURL() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's toDataURL() method: without installing the canvas npm package
+
+ Test Files  1188 passed (1188)
+      Tests  25143 passed | 4 todo (25147)
+   Start at  16:34:00
+   Duration  66.14s (transform 4.27s, setup 3.75s, import 17.55s, tests 7.04s, environment 291.50s)
+
+
+> phaser@4.3.0 lint
+> eslint "src/**/*.js"
+
+
+> phaser@4.3.0 build
+> webpack --config config/webpack.config.js
+
+asset phaser.js 10.4 MiB [emitted] [big] (name: phaser) 1 related asset
+runtime modules 221 bytes 1 module
+modules by path ./ 9.01 MiB 1813 modules
+modules by path ../node_modules/ 696 KiB
+  ../node_modules/eventemitter3/index.js 8.93 KiB [built] [code generated]
+  ../node_modules/phaser3spectorjs/dist/spector.bundle.js 687 KiB [built] [code generated]
+webpack 5.113.0 compiled successfully in 548 ms
+Copy-to-Examples failed: Phaser Examples not present at ../examples
+suite-complete
